@@ -1,6 +1,7 @@
 import './globals.css';
-import { Geist_Mono, Poppins } from 'next/font/google';
-import type { Metadata } from 'next';
+import { Inter, Poppins } from 'next/font/google';
+
+const inter = Inter({ subsets: ['latin'] });
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -9,11 +10,7 @@ const poppins = Poppins({
   display: 'swap',
 });
 
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
-  variable: '--font-geist-mono',
-  display: 'swap',
-});
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Himnario GYD',
@@ -45,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es" className="scroll-smooth">
       <body
-        className={`${poppins.variable} ${geistMono.variable} antialiased bg-[var(--background)] text-[var(--foreground)]`}
+        className={`${poppins.variable} antialiased bg-[var(--background)] text-[var(--foreground)]`}
       >
         {children}
       </body>
